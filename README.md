@@ -1,2 +1,2 @@
-# CI-hub-dummy
-test repo for deploying centralised CI-hub workflows
+# Balrogs Furnace
+testing ground for [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate) repo for centralised CI and workflows.
