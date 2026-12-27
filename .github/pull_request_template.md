@@ -1,4 +1,4 @@
-<!-- A test case for BalrogsGate: this repository with one mistake in it. Open it as a draft. It is never merged. -->
+<!-- A test case for BalrogsGate: this repository with one mistake in it. Open it as a draft, and close it once it has its result. It is never merged. -->
 
 ## The mistake
 
