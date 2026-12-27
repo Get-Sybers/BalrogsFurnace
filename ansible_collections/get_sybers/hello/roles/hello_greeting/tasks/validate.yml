@@ -1,0 +1,8 @@
+---
+- name: validate | Require a name, and an absolute path
+  ansible.builtin.assert:
+    that:
+      - hello_greeting_name | length > 0
+      - hello_greeting_path is match('^/')
+    fail_msg: hello_greeting_name has to name somebody, and hello_greeting_path has to be an absolute path.
+    quiet: true

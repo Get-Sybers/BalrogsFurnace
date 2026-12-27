@@ -1,6 +1,6 @@
 ---
-- name: Write the greeting
-  ansible.builtin.copy:
-    dest: "{{ hello_greeting_path }}"
-    content: "{{ hello_greeting_name | get_sybers.hello.greet }}\n"
-    mode: "0644"
+- name: Validate the inputs
+  ansible.builtin.import_tasks: validate.yml
+
+- name: Greet
+  ansible.builtin.import_tasks: greet.yml
