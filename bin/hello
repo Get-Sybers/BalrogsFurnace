@@ -3,4 +3,4 @@
 set -euo pipefail
 
 name="$*"
-printf 'Hello, %s\n' "${name:-world}"
+printf 'Hello, %s\n' "${name:-World}"
