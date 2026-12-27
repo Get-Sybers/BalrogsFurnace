@@ -15,7 +15,7 @@ place where BalrogsGate is tried out.
 
 Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, as somebody
 would make it. The gate in its name has to refuse it, and no gate behind that one may start.
-[`cases.yml`](.github/workflows/cases.yml) runs all of them every night, and `main` with them:
+[`cases.yml`](.github/workflows/cases.yml) runs all of them when BalrogsGate has a new release, and `main` with them. To run them by hand:
 
 ```bash
 gh workflow run cases.yml --repo Get-Sybers/BalrogsFurnace

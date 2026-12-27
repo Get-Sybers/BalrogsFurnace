@@ -1,12 +1,18 @@
 ---
 # Runs every test case and a clean main, with a play of BalrogsGate. It is green when main is green and every case is red
 # as it has to be: at the gate in the name of its branch, and for the reason in its commit message.
+#
+# A new release of BalrogsGate starts it, and so does anybody who may write here, by hand. Nothing starts it at a set time.
 name: Cases
+run-name: Cases${{ inputs.release && format(' for {0}', inputs.release) || '' }}
 
 on:
-  schedule:
-    - cron: "23 4 * * *"
   workflow_dispatch:
+    inputs:
+      release:
+        description: The release of BalrogsGate that this is for. It is shown, and changes nothing.
+        type: string
+        default: ""
   # Tries this file on a pull request that changes it.
   pull_request:
     branches:
@@ -34,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Get-Sybers/BalrogsGate
-          ref: claude/keen-ritchie-ygn6sy
+          ref: main
           persist-credentials: false
           sparse-checkout: ansible_collections/get_sybers/merge
       - name: Set up Python for Ansible
