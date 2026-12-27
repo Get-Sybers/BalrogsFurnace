@@ -17,7 +17,7 @@
 - [ ] The branch is `case/<gate>-<mistake>`, and this is a draft.
 - [ ] A key or a password in it is made up and opens nothing.
 
-Once it has run:
-
-- [ ] It is red at that gate, and no gate behind that one has started.
-- [ ] The log gives this mistake as the reason, and no other.
+<!--
+Once it has run, write the result in a comment: the gate that is red, whether anything behind it has started, and the
+reason in its log. An edit of this text starts the run again, and a tick in a box is one.
+-->

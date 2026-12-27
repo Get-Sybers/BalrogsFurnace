@@ -17,4 +17,5 @@ Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, a
 would make it. To run one, open a draft pull request from it, and close it once it has
 its result. The gate in its name has to refuse it, and no gate behind that one may start.
 A pull request that is green, or red somewhere else, shows a fault of BalrogsGate. None of
-them is ever merged.
+them is ever merged. [How BalrogsGate is tested](https://github.com/Get-Sybers/BalrogsGate/blob/main/docs/testing.md)
+has the commands, and says how to add a case.
