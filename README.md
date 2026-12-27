@@ -14,6 +14,7 @@ place where BalrogsGate is tried out.
 ## Test cases
 
 Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, as somebody
-would make it, and has a pull request. The gate in its name has to refuse it, and no gate
-behind that one may start. A pull request that is green, or red somewhere else, shows a
-fault of BalrogsGate. None of them is ever merged.
+would make it. To run one, open a draft pull request from it, and close it once it has
+its result. The gate in its name has to refuse it, and no gate behind that one may start.
+A pull request that is green, or red somewhere else, shows a fault of BalrogsGate. None of
+them is ever merged.
