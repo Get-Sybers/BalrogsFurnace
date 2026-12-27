@@ -1,6 +1,5 @@
 ---
 # What this collection needs, each from its GitHub repository at the tag of a release.
 collections:
-  - name: https://github.com/ansible-collections/ansible.posix.git
-    type: git
+  - name: ansible.posix
     version: "2.2.2"
