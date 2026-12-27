@@ -1,5 +1,5 @@
 # Changelog
 
-Nothing is released from here. What changes in the tests is told by the pull requests.
-
 ## [Unreleased]
+
+- A greeting in Go, in Ansible, in Bash and as a container image.

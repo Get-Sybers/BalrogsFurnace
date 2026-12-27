@@ -1,0 +1,18 @@
+---
+namespace: get_sybers
+name: hello
+version: 0.0.1
+readme: README.md
+authors:
+  - Get-Sybers
+description: Greets from a filter and from a role.
+license:
+  - MIT
+repository: https://github.com/Get-Sybers/BalrogsFurnace
+tags:
+  - tools
+dependencies:
+  ansible.posix: ">=2.2.0,<3.0.0"
+build_ignore:
+  - .tox
+  - changelogs/.plugin-cache.yaml

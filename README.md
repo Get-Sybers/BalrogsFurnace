@@ -1,26 +1,19 @@
 # Balrogs Furnace
 
-Testing ground for [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate), the
-central CI of Get-Sybers. What BalrogsGate gives to other repositories is tried here,
-in a repository of its own that calls it as any other does.
+Hello, world, in every language that [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate)
+has a gate for. This is an ordinary repository that uses BalrogsGate as its CI, and the
+place where BalrogsGate is tried out.
 
-| Where | What |
+| Language | Where |
 | --- | --- |
-| [`tests/*.rb`](tests/) | The tests of BalrogsGate. Each one runs against a checkout of it |
-| [`tests/gomodule/`](tests/gomodule/), [`tests/images/`](tests/images/), [`tests/collections/`](tests/collections/) | Small projects that its gates are run on |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Calls the gates of BalrogsGate in their order, then runs its tests, then every technology gate |
+| Go | [`cmd/hello/`](cmd/hello/main.go), [`internal/greeting/`](internal/greeting/greeting.go) |
+| Ansible | [`ansible_collections/get_sybers/hello/`](ansible_collections/get_sybers/hello/README.md) |
+| Shell | [`bin/hello`](bin/hello), [`test/hello.bats`](test/hello.bats) |
+| Container | [`Dockerfile`](Dockerfile), [`docker-bake.hcl`](docker-bake.hcl) |
 
-## Running the tests
+## Test cases
 
-```bash
-BALROGSGATE=../BalrogsGate .github/scripts/test.sh            # all of them, four at a time
-BALROGSGATE=../BalrogsGate .github/scripts/test.sh gates changes
-```
-
-They need Ruby, Go, Git, `jq`, `yq`, and the pinned Ansible from BalrogsGate's
-`ansible_collections/get_sybers/pre_commit/requirements.txt`. One needs Docker, and says
-so when it did not run.
-
-On GitHub the tests run against one commit of BalrogsGate: start the workflow `CI` by hand
-and name a branch, a tag or a commit in `gate`. Without one it is the branch that
-`ci.yml` names.
+Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, as somebody
+would make it, and has a pull request. The gate in its name has to refuse it, and no gate
+behind that one may start. A pull request that is green, or red somewhere else, shows a
+fault of BalrogsGate. None of them is ever merged.
