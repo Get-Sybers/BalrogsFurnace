@@ -15,6 +15,7 @@
 ## Checklist
 
 - [ ] The branch is `case/<gate>-<mistake>`, and this is a draft.
+- [ ] Its commit message ends with `Refused-because:` and what the log of the gate says.
 - [ ] A key or a password in it is made up and opens nothing.
 
 <!--

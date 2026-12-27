@@ -14,8 +14,14 @@ place where BalrogsGate is tried out.
 ## Test cases
 
 Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, as somebody
-would make it. To run one, open a draft pull request from it, and close it once it has
-its result. The gate in its name has to refuse it, and no gate behind that one may start.
-A pull request that is green, or red somewhere else, shows a fault of BalrogsGate. None of
-them is ever merged. [How BalrogsGate is tested](https://github.com/Get-Sybers/BalrogsGate/blob/main/docs/testing.md)
-has the commands, and says how to add a case.
+would make it. The gate in its name has to refuse it, and no gate behind that one may start.
+[`cases.yml`](.github/workflows/cases.yml) runs all of them every night, and `main` with them:
+
+```bash
+gh workflow run cases.yml --repo Get-Sybers/BalrogsFurnace
+```
+
+It is green when every mistake was refused as it has to be. The runs of the cases themselves are
+red, and that is right. None of them is ever merged.
+[How BalrogsGate is tested](https://github.com/Get-Sybers/BalrogsGate/blob/main/docs/testing.md)
+says how to run one alone, and how to add a case.
