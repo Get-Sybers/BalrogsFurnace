@@ -1,7 +1,9 @@
 ---
 galaxy_info:
+  role_name: hello_greeting
+  namespace: get_sybers
   author: Get-Sybers
-  description: Writes a greeting to a file.
+  description: Write a greeting to a file.
   license: MIT
-  min_ansible_version: "2.19"
+  min_ansible_version: "2.19.0"
 dependencies: []

@@ -155,6 +155,9 @@ repos:
     rev: v26.11.1
     hooks:
       - id: ansible-lint
+        # From 51 on it deprecates DSA, which ansible-core imports. BalrogsGate holds it in the same way.
+        additional_dependencies:
+          - cryptography<51
         args:
           - -c
           - .ansible-lint

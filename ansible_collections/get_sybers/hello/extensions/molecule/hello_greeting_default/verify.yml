@@ -1,0 +1,14 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read the greeting
+      ansible.builtin.slurp:
+        src: "{{ hello_greeting_path }}"
+      register: __hello_greeting_written
+
+    - name: Require the greeting
+      ansible.builtin.assert:
+        that: __hello_greeting_written['content'] | ansible.builtin.b64decode == 'Hello, world\n'
+        fail_msg: "The file holds {{ __hello_greeting_written['content'] | ansible.builtin.b64decode }}"

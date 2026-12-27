@@ -1,0 +1,8 @@
+---
+- name: greet | Write the greeting
+  ansible.builtin.copy:
+    dest: "{{ hello_greeting_path }}"
+    content: "{{ hello_greeting_name | get_sybers.hello.greet }}\n"
+    owner: "{{ hello_greeting_owner }}"
+    group: "{{ hello_greeting_group }}"
+    mode: "0644"
