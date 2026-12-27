@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Greets the names it is given, or the world.
+set -euo pipefail
+
+name="$*"
+printf 'Hello, %s\n' "${name:-world}"

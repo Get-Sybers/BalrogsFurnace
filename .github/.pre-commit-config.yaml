@@ -150,7 +150,7 @@ repos:
       - id: golangci-lint-config-verify
         args:
           - --config
-          - tests/gomodule/.golangci.yml
+          - .golangci.yml
   - repo: https://github.com/ansible/ansible-lint
     rev: v26.11.1
     hooks:

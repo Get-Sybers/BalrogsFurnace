@@ -1,11 +1,10 @@
 ---
-# BalrogsGate, called as any repository calls it: its gates in their order, then its tests, then every technology gate on
-# a small project of its kind.
+# CI in gates, from templates/ci.yml of BalrogsGate. Each job calls one workflow, and that workflow is the gate for the next.
 #
-#   screen ─> lint ─> tests ─> ansible, go, image, ... ─> all_green
+#   screen ─> lint ─> go, ansible, shell, image ─> all_green
 #
-# A `uses:` takes no variable, so what is called is the branch that stands here. `tests` takes the commit that it is told.
-# Until pull request 69 of BalrogsGate is merged that is its branch, and `main` from then on.
+# BalrogsGate is tried out here, so it is called as it is now and not at a release: at its pull request 69 until that is
+# merged, and at `main` from then on.
 name: CI
 
 on:
@@ -20,20 +19,14 @@ on:
   push:
     branches:
       - main
-      # Each is a test case: one fault, which the gate in its name has to refuse.
-      - case/**
+  merge_group:
   workflow_dispatch:
-    inputs:
-      gate:
-        description: Branch, tag or commit of BalrogsGate whose tests are run
-        type: string
-        default: ""
 
 permissions:
   contents: none
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.gate }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -42,7 +35,7 @@ jobs:
     permissions:
       contents: read
     with:
-      # It is no release that is tried out here.
+      # What is called here is no release.
       latest-release: false
 
   lint:
@@ -53,144 +46,59 @@ jobs:
       contents: read
     with:
       version-arg: IMAGE_VERSION
-      go-tags: slow
 
-  tests:
-    name: The tests of BalrogsGate
-    needs:
-      - lint
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Checkout BalrogsGate
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: Get-Sybers/BalrogsGate
-          ref: ${{ inputs.gate || 'claude/keen-ritchie-ygn6sy' }}
-          path: gate
-          persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Install the Ansible that BalrogsGate pins
-        run: python3 -m pip install -r gate/ansible_collections/get_sybers/pre_commit/requirements.txt
-      - name: Test
-        env:
-          BALROGSGATE: gate
-        run: |
-          git -C gate log -1 --format='BalrogsGate at %H: %s'
-          bash .github/scripts/test.sh
-
-  # The Ansible gate, run with every part of it on the stand-in collection.
-  ansible:
-    needs:
-      - tests
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-ansible.yml@claude/keen-ritchie-ygn6sy
-    permissions:
-      contents: read
-    with:
-      collection: tests/collections/ansible_collections/get_sybers/standin
-      requirements: tests/collections/ansible_collections/get_sybers/standin/test-requirements.txt
-      molecule: true
-      integration: true
-
-  # The Go gate, run on the stand-in module with every input it takes.
   go:
     needs:
-      - tests
+      - lint
     uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-go.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
-      # Every kind of runner a caller may name: the gate's scripts are bash on each.
-      platforms: '["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-15"]'
-      tags: slow
-      cross: windows/amd64 darwin/arm64
-      fuzz-seconds: 30
+      platforms: '["ubuntu-24.04", "windows-2025", "macos-15"]'
 
-  # The release workflow, run without publishing: it reads the version the
-  # stand-in module's changelog names, holds greet.go to it and looks its tag
-  # up. With `contents: read` it could not make a release if it tried.
-  version:
+  ansible:
     needs:
-      - tests
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-release-version.yml@claude/keen-ritchie-ygn6sy
+      - lint
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-ansible.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
-      changelog: tests/gomodule/CHANGELOG.md
-      names: tests/gomodule/greet.go
-      go-modules: tests/gomodule
-      publish: false
+      collection: ansible_collections/get_sybers/hello
+      requirements: ansible_collections/get_sybers/hello/test-requirements.txt
+      molecule: true
+      integration: true
 
-  # The GoReleaser workflow, run without publishing: it builds the archives of the
-  # stand-in module and checks them. With `contents: read` it could not upload
-  # them if it tried; the attestation and the upload are what is left to a caller.
-  release-go:
+  shell:
     needs:
-      - tests
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-release-go.yml@claude/keen-ritchie-ygn6sy
+      - lint
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-shell.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
-      directory: tests/gomodule
-      publish: false
+      target: shell
 
-  # The container gate, run on the two stand-in images.
   image:
     needs:
-      - tests
+      - lint
     uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-container.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
-      bake-file: tests/images/docker-bake.hcl
       bake-target: default
       version-arg: IMAGE_VERSION
-      test-script: tests/images/{image}/test.sh
+      test-script: test/{image}.sh
 
-  # The version rule, held to the same images.
-  image-version:
-    needs:
-      - tests
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-image-version.yml@claude/keen-ritchie-ygn6sy
-    permissions:
-      contents: read
-    with:
-      version-arg: IMAGE_VERSION
-
-  # The link check, run without its report. A broken link does not fail it.
-  links:
-    needs:
-      - tests
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-links.yml@claude/keen-ritchie-ygn6sy
-    permissions:
-      contents: read
-    with:
-      report: false
-
-  # The one status check that a ruleset requires. It waits for every job above.
+  # The one status check that the ruleset requires. It waits for every job above.
   all_green:
     name: all_green
     if: ${{ always() }}
     needs:
       - screen
       - lint
-      - tests
-      - ansible
       - go
-      - version
-      - release-go
+      - ansible
+      - shell
       - image
-      - image-version
-      - links
     runs-on: ubuntu-24.04
     permissions:
       contents: none
