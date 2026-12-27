@@ -19,3 +19,7 @@ its result. The gate in its name has to refuse it, and no gate behind that one m
 A pull request that is green, or red somewhere else, shows a fault of BalrogsGate. None of
 them is ever merged. [How BalrogsGate is tested](https://github.com/Get-Sybers/BalrogsGate/blob/main/docs/testing.md)
 has the commands, and says how to add a case.
+
+## More
+
+How to greet somebody else is in [the guide](docs/guide.md).
