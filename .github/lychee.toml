@@ -1,0 +1,4 @@
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+accept = ["200..=206", "429"]
