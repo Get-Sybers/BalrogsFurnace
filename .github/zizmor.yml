@@ -1,0 +1,9 @@
+---
+# zizmor (https://docs.zizmor.sh), run by the hook of .github/.pre-commit-config.yaml.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # This is where BalrogsGate is tried out, so it is called as it is now and not at a release.
+        Get-Sybers/BalrogsGate/*: any
+        "*": hash-pin

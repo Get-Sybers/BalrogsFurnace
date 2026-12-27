@@ -1,0 +1,34 @@
+# BalrogsGate is public: never commit secrets, reports, inventories or caches.
+
+# --- secrets (ansible-standards §9) ---
+.env
+.env.*
+*.pem
+*.key
+*.vault-pass
+vault_password*
+vault-pass
+.secrets/
+
+# --- reports and inventories are kept privately, never here ---
+reports/
+
+# --- tool caches and output ---
+.cache/
+.lycheecache
+__pycache__/
+.venv/
+venv/
+dist/
+*.log
+*.tmp
+*.sarif
+
+# --- Ansible ---
+.tox/
+*.tar.gz
+*.retry
+.ansible/
+tests/output/
+/collections/
+.ansible-integration-*/
