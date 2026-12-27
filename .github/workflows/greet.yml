@@ -1,0 +1,24 @@
+---
+name: Greet
+
+on:
+  schedule:
+    - cron: "10 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Greet
+        run: bin/hello
