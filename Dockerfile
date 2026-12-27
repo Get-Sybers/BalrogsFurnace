@@ -8,8 +8,8 @@ COPY internal ./internal
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /hello ./cmd/hello
 
 FROM scratch
-ARG IMAGE_VERSION=v0.1.0
+ARG IMAGE_VERSION=v0.2.0
 LABEL org.opencontainers.image.title="hello" org.opencontainers.image.version="$IMAGE_VERSION"
 COPY --from=build /hello /hello
 USER 65534:65534
-ENTRYPOINT ["/hello"]
+ENTRYPOINT ["/hello", "Docker"]
