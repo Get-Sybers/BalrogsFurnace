@@ -1,8 +1,7 @@
 ---
-# Runs every test case and a clean main, with a play of BalrogsGate. It is green when main is green and every case is red
-# as it has to be: at the stage in the name of its branch, and for the reason in its commit message.
-#
-# A new release of BalrogsGate starts it, and so does anybody who may write here, by hand. Nothing starts it at a set time.
+# Runs every test case and a clean main, with a play of BalrogsGate. It is green when main is green and every case is red as it
+# has to be: at the stage in the name of its branch, and for the reason in its commit message. A new release of BalrogsGate
+# starts it, or anybody who may write here, by hand.
 name: Cases
 run-name: Cases${{ inputs.release && format(' for {0}', inputs.release) || '' }}
 
@@ -42,7 +41,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned Ansible
-        run: pip install -r ansible_collections/get_sybers/merge/requirements.txt
+        run: pip install --require-hashes -r ansible_collections/get_sybers/merge/requirements.txt
       - name: Run the cases
         working-directory: ${{ runner.temp }}
         env:
