@@ -25,3 +25,7 @@ It is green when every mistake was refused as it has to be. The runs of the case
 red, and that is right. None of them is ever merged.
 [How BalrogsGate is tested](https://github.com/Get-Sybers/BalrogsGate/blob/main/docs/testing.md)
 says how to run one alone, and how to add a case.
+
+## More
+
+How to greet somebody else is in [the guide](docs/guide.md).
