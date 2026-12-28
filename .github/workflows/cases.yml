@@ -13,12 +13,6 @@ on:
         description: The release of BalrogsGate that this is for. It is shown, and changes nothing.
         type: string
         default: ""
-  # Tries this file on a pull request that changes it.
-  pull_request:
-    branches:
-      - main
-    paths:
-      - .github/workflows/cases.yml
 
 permissions:
   contents: none

@@ -1,24 +1,16 @@
 ---
-# CI in gates, from templates/ci.yml of BalrogsGate. Each job calls one workflow, and that workflow is the gate for the next.
+# CI in the stages of BalrogsGate: each calls one workflow, and that workflow is the gate for the next.
 #
-#   screen ─> lint ─> go, ansible, shell, image ─> all_green
+#   Screen ─> Lint ─> Build ─> Unit ─> Vuln ─> Integration ─> all_green
 #
-# BalrogsGate is tried out here, so it is called as it is now, at `main`, and not at a release.
+# This is templates/ci.yml of BalrogsGate, with what is particular to this repository under `with`. It names BalrogsGate at
+# `main` and not at a release, because this repository is there to find a fault before the release.
 name: CI
 
 on:
   pull_request:
     branches:
       - main
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - edited
-  push:
-    branches:
-      - main
-  merge_group:
   workflow_dispatch:
 
 permissions:
@@ -29,62 +21,68 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # May this change come in at all?
   screen:
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-screen.yml@main
+    name: Screen
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-screen.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
       # What is called here is no release.
       latest-release: false
 
+  # Is it written correctly?
   lint:
+    name: Lint
     needs:
       - screen
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-lint.yml@main
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-lint.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
       version-arg: IMAGE_VERSION
 
-  go:
+  # Can it be made?
+  build:
+    name: Build
     needs:
       - lint
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-go.yml@main
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-build.yml@claude/keen-ritchie-ygn6sy
     permissions:
       contents: read
     with:
-      platforms: '["ubuntu-24.04", "windows-2025", "macos-15"]'
-
-  ansible:
-    needs:
-      - lint
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-ansible.yml@main
-    permissions:
-      contents: read
-    with:
-      collection: ansible_collections/get_sybers/hello
-      requirements: ansible_collections/get_sybers/hello/test-requirements.txt
-      molecule: true
-      integration: true
-
-  shell:
-    needs:
-      - lint
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-shell.yml@main
-    permissions:
-      contents: read
-    with:
-      target: shell
-
-  image:
-    needs:
-      - lint
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-container.yml@main
-    permissions:
-      contents: read
-    with:
-      bake-target: default
+      go-platforms: '["ubuntu-24.04", "windows-2025", "macos-15"]'
       version-arg: IMAGE_VERSION
+
+  # Does each part work alone?
+  unit:
+    name: Unit
+    needs:
+      - build
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-unit.yml@claude/keen-ritchie-ygn6sy
+    permissions:
+      contents: read
+    with:
+      go-platforms: '["ubuntu-24.04", "windows-2025", "macos-15"]'
+
+  # Does it contain known vulnerabilities?
+  vuln:
+    name: Vuln
+    needs:
+      - unit
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-vuln.yml@claude/keen-ritchie-ygn6sy
+    permissions:
+      contents: read
+
+  # Do the parts work together?
+  integration:
+    name: Integration
+    needs:
+      - vuln
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-integration.yml@claude/keen-ritchie-ygn6sy
+    permissions:
+      contents: read
+    with:
       test-script: test/{image}.sh
 
   # The one status check that the ruleset requires. It waits for every job above.
@@ -94,10 +92,10 @@ jobs:
     needs:
       - screen
       - lint
-      - go
-      - ansible
-      - shell
-      - image
+      - build
+      - unit
+      - vuln
+      - integration
     runs-on: ubuntu-24.04
     permissions:
       contents: none

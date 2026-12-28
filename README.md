@@ -1,7 +1,7 @@
 # Balrogs Furnace
 
-Hello, world, in every language that [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate)
-has a gate for. This is an ordinary repository that uses BalrogsGate as its CI, and the
+Hello, world, in every technology that a stage of [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate)
+knows. This is an ordinary repository that uses BalrogsGate as its CI, and the
 place where BalrogsGate is tried out.
 
 | Language | Where |
