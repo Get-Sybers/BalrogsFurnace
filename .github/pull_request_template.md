@@ -8,17 +8,17 @@
 
 | | |
 | --- | --- |
-| Refused by | <!-- screen, lint, go, ansible, shell or image; or: nothing, it has to be green --> |
-| Because | <!-- what the log of that gate has to say --> |
+| Refused by | <!-- screen, lint, build, unit, vuln or integration; or: nothing, it has to be green --> |
+| Because | <!-- what the log of that stage has to say --> |
 | BalrogsGate at | main <!-- or the branch that ci.yml names, for a change that is not merged yet --> |
 
 ## Checklist
 
-- [ ] The branch is `case/<gate>-<mistake>`, and this is a draft.
-- [ ] Its commit message ends with `Refused-because:` and what the log of the gate says.
+- [ ] The branch is `case/<stage>-<mistake>`, and this is a draft.
+- [ ] Its commit message ends with `Refused-because:` and what the log of the stage says.
 - [ ] A key or a password in it is made up and opens nothing.
 
 <!--
-Once it has run, write the result in a comment: the gate that is red, whether anything behind it has started, and the
-reason in its log. An edit of this text starts the run again, and a tick in a box is one.
+Once it has run, write the result in a comment: the stage that is red, whether anything behind it has started, and the
+reason in its log.
 -->

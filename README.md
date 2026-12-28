@@ -1,7 +1,7 @@
 # Balrogs Furnace
 
-Hello, world, in every language that [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate)
-has a gate for. This is an ordinary repository that uses BalrogsGate as its CI, and the
+Hello, world, in every technology that a stage of [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate)
+knows. This is an ordinary repository that uses BalrogsGate as its CI, and the
 place where BalrogsGate is tried out.
 
 | Language | Where |
@@ -13,8 +13,8 @@ place where BalrogsGate is tried out.
 
 ## Test cases
 
-Each branch `case/<gate>-<mistake>` is this repository with one mistake in it, as somebody
-would make it. The gate in its name has to refuse it, and no gate behind that one may start.
+Each branch `case/<stage>-<mistake>` is this repository with one mistake in it, as somebody
+would make it. The stage in its name has to refuse it, and no stage behind that one may start.
 [`cases.yml`](.github/workflows/cases.yml) runs all of them when BalrogsGate has a new release, and `main` with them. To run them by hand:
 
 ```bash

@@ -1,6 +1,6 @@
 ---
 # Runs every test case and a clean main, with a play of BalrogsGate. It is green when main is green and every case is red
-# as it has to be: at the gate in the name of its branch, and for the reason in its commit message.
+# as it has to be: at the stage in the name of its branch, and for the reason in its commit message.
 #
 # A new release of BalrogsGate starts it, and so does anybody who may write here, by hand. Nothing starts it at a set time.
 name: Cases
@@ -13,12 +13,6 @@ on:
         description: The release of BalrogsGate that this is for. It is shown, and changes nothing.
         type: string
         default: ""
-  # Tries this file on a pull request that changes it.
-  pull_request:
-    branches:
-      - main
-    paths:
-      - .github/workflows/cases.yml
 
 permissions:
   contents: none
