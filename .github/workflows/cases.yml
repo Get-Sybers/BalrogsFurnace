@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Get-Sybers/BalrogsGate
-          ref: claude/keen-ritchie-ygn6sy
+          ref: main
           persist-credentials: false
           sparse-checkout: ansible_collections/get_sybers/merge
       - name: Set up Python for Ansible
@@ -48,6 +48,6 @@ jobs:
         env:
           ANSIBLE_COLLECTIONS_PATH: ${{ github.workspace }}
           ANSIBLE_COLLECTIONS_SCAN_SYS_PATH: "false"
-          CI_DEFAULT_BRANCH: ${{ github.ref_name }}
+          CI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           CI_GITHUB_TOKEN: ${{ github.token }}
         run: ansible-playbook -i "$GITHUB_WORKSPACE/ansible_collections/get_sybers/merge/inventory" get_sybers.merge.check_cases

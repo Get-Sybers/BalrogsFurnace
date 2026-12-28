@@ -24,7 +24,7 @@ jobs:
   # May this change come in at all?
   screen:
     name: Screen
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-screen.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-screen.yml@main
     permissions:
       contents: read
     with:
@@ -36,7 +36,7 @@ jobs:
     name: Lint
     needs:
       - screen
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-lint.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-lint.yml@main
     permissions:
       contents: read
     with:
@@ -47,7 +47,7 @@ jobs:
     name: Build
     needs:
       - lint
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-build.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-build.yml@main
     permissions:
       contents: read
     with:
@@ -59,7 +59,7 @@ jobs:
     name: Unit
     needs:
       - build
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-unit.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-unit.yml@main
     permissions:
       contents: read
     with:
@@ -70,7 +70,7 @@ jobs:
     name: Vuln
     needs:
       - unit
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-vuln.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-vuln.yml@main
     permissions:
       contents: read
 
@@ -79,7 +79,7 @@ jobs:
     name: Integration
     needs:
       - vuln
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-integration.yml@claude/keen-ritchie-ygn6sy
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-gate-integration.yml@main
     permissions:
       contents: read
     with:
