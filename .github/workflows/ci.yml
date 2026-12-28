@@ -1,8 +1,4 @@
 ---
-# CI in the stages of BalrogsGate: each calls one workflow, and that workflow is the gate for the next.
-#
-#   Screen ─> Lint ─> Build ─> Unit ─> Vuln ─> Integration ─> all_green
-#
 # This is templates/ci.yml of BalrogsGate, with what is particular to this repository under `with`. It names BalrogsGate at
 # `main` and not at a release, because this repository is there to find a fault before the release.
 name: CI
