@@ -1,5 +1,5 @@
 --only-binary :all:
-ansible-core==2.21.7
+ansible-core==2.22.1
 ansible-lint==26.11.1
 tox==4.71.1
 tox-ansible==26.11.1
