@@ -11,6 +11,8 @@ place where BalrogsGate is tried out.
 | Shell | [`bin/hello`](bin/hello), [`test/hello.bats`](test/hello.bats) |
 | Container | [`Dockerfile`](Dockerfile), [`docker-bake.hcl`](docker-bake.hcl) |
 
+A greeting in Swift will follow.
+
 ## Test cases
 
 Each branch `case/<stage>-<mistake>` is this repository with one mistake in it, as somebody
